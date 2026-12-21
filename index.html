@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOXIC FF SPLASH BANNER — Live & Upcoming Events</title>
+  <style>
+    :root {
+      --bg-base: #04050a;
+      --bg-surface: rgba(10, 12, 22, 0.88);
+      --bg-card: #0a0d17;
+      --bg-pill: #121728;
+      --bg-pill-hover: #1b223a;
+      --border: rgba(255, 255, 255, 0.08);
+      --neon-cyan: #00f0ff;
+      --neon-purple: #a855f7;
+      --neon-yellow: #facc15;
+      --green: #10b981;
+      --red: #f43f5e;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(0, 240, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 15%, rgba(168, 85, 247, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(250, 204, 21, 0.09), transparent 45%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 18px 14px 70px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    @keyframes rgbFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .header-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.75),
+        0 0 30px rgba(0, 240, 255, 0.06);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-yellow), var(--neon-cyan));
+      background-size: 300% 100%;
+      animation: rgbFlow 4s linear infinite;
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .refresh-btn {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(168, 85, 247, 0.18));
+      color: #fff;
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .refresh-btn:hover {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      color: #04050a;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+    }
+
+    .title-row h1 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-yellow), var(--neon-cyan));
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rgbFlow 5s linear infinite;
+      margin-bottom: 6px;
+    }
+
+    .title-row p {
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      width: 100%;
+      background: rgba(4, 5, 10, 0.78);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 14px;
+      padding: 12px 15px;
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+      margin-bottom: 18px;
+      transition: 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.16);
+    }
+
+    .sub-heading {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--neon-yellow);
+      margin-bottom: 10px;
+    }
+
+    .regions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .regions-grid {
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+
+    .region-btn {
+      background: var(--bg-pill);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 6px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .region-btn:hover {
+      background: var(--bg-pill-hover);
+      border-color: rgba(168, 85, 247, 0.5);
+      color: #fff;
+    }
+
+    .region-btn.active {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      color: #04050a;
+      border-color: transparent;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.35), 0 0 12px rgba(168, 85, 247, 0.35);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      background: var(--bg-pill);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+
+    .filter-chip.active {
+      background: rgba(168, 85, 247, 0.2);
+      color: var(--neon-cyan);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+    }
+
+    .count-badge {
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--neon-yellow);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+
+    .lang-bar {
+      display: none;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .lang-bar.show {
+      display: flex;
+    }
+
+    .banners-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .banners-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .event-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 22px rgba(0, 240, 255, 0.16);
+    }
+
+    .media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #06080f;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Watermark Overlay on Every Banner */
+    .watermark-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+
+    .watermark-center span {
+      transform: rotate(-18deg);
+      font-size: clamp(18px, 4.5vw, 26px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.24);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .watermark-corner {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      z-index: 3;
+      pointer-events: none;
+      user-select: none;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #fff;
+      background: rgba(4, 5, 10, 0.72);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      padding: 3px 9px;
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.65);
+    }
+
+    .top-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .status-pill {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .status-live {
+      background: rgba(16, 185, 129, 0.94);
+      color: #022017;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+    }
+
+    .status-upcoming {
+      background: rgba(0, 240, 255, 0.94);
+      color: #03191d;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+    }
+
+    .status-ended {
+      background: rgba(244, 63, 94, 0.92);
+      color: #fff;
+    }
+
+    .status-unknown {
+      background: rgba(10, 12, 22, 0.88);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .lang-pill {
+      background: rgba(4, 5, 10, 0.88);
+      color: var(--neon-yellow);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .card-content {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .event-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .time-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .time-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--neon-cyan);
+    }
+
+    .time-value {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.35;
+    }
+
+    .countdown-strip {
+      grid-column: 1 / -1;
+      border-top: 1px dashed rgba(250, 204, 21, 0.25);
+      padding-top: 6px;
+      margin-top: 2px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--neon-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn-action {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: var(--bg-pill);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .btn-action:hover {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      border-color: transparent;
+      color: #04050a;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
+    }
+
+    .status-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 20px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .links-panel {
+      margin-top: 24px;
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 240, 255, 0.18);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .links-panel h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--neon-yellow);
+      margin-bottom: 10px;
+    }
+
+    .links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .links-list a {
+      color: var(--neon-cyan);
+      font-size: 12px;
+      word-break: break-all;
+      text-decoration: none;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 10, 0.95);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-inner {
+      position: relative;
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 36px rgba(168, 85, 247, 0.3);
+    }
+
+    .modal-inner img {
+      display: block;
+      max-width: 100%;
+      max-height: 90vh;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-panel">
+      <div class="top-meta">
+        <div class="live-indicator">
+          <span class="pulse-dot"></span>
+          <span id="apiStatusText">Live API • Running</span>
+        </div>
+        <button class="refresh-btn" id="refreshBtn">↻ Sync Live</button>
+      </div>
+
+      <div class="title-row">
+        <h1>TOXIC FF SPLASH BANNER</h1>
+        <p>Real-time Free Fire OB56 banners, schedules, start & end timings across all global regions.</p>
+      </div>
+
+      <input
+        type="text"
+        class="search-box"
+        id="searchInput"
+        placeholder="Search event name (e.g. Winterlands, Ben 10, Room Card)..."
+      />
+
+      <div class="sub-heading">Select Region</div>
+      <div class="regions-grid" id="regionsGrid"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group" id="statusFilters">
+        <button class="filter-chip active" data-status="ALL">All Events</button>
+        <button class="filter-chip" data-status="Live">Live</button>
+        <button class="filter-chip" data-status="Upcoming">Upcoming</button>
+        <button class="filter-chip" data-status="Ended">Ended</button>
+      </div>
+      <span class="count-badge" id="countBadge">0 Banners</span>
+    </div>
+
+    <div class="lang-bar" id="langBar">
+      <button class="filter-chip active" data-lang="all">All (EN + HI)</button>
+      <button class="filter-chip" data-lang="en">English (EN)</button>
+      <button class="filter-chip" data-lang="hi">Hindi (HI)</button>
+    </div>
+
+    <div id="contentArea">
+      <div class="status-box">Loading events...</div>
+    </div>
+  </div>
+
+  <div class="modal" id="imgModal" onclick="this.classList.remove('open')">
+    <div class="modal-inner">
+      <img id="modalImg" src="" alt="Banner Preview" />
+      <div class="watermark-center"><span>@toxicffleakss</span></div>
+      <div class="watermark-corner">@toxicffleakss</div>
+    </div>
+  </div>
+
+  <script>
+    const WATERMARK_TEXT = "@toxicffleakss";
+
+    const API_BASE = window.location.protocol.startsWith("http")
+      ? window.location.origin
+      : "http://localhost:8083";
+
+    const apiStatusText = document.getElementById("apiStatusText");
+    apiStatusText.textContent = "Live API • Running";
+
+    const REGIONS = [
+      { code: "IND", apiKey: "INDIA", label: "IND", path: "/api/india" },
+      { code: "SG", apiKey: "SG", label: "SG", path: "/api/sg" },
+      { code: "BD", apiKey: "BD", label: "BD", path: "/api/bd" },
+      { code: "PK", apiKey: "PK", label: "PK", path: "/api/pk" },
+      { code: "ID", apiKey: "INDONESIA", label: "ID", path: "/api/indonesia" },
+      { code: "CIS", apiKey: "CIS", label: "CIS", path: "/api/cis" },
+      { code: "EU", apiKey: "EUROPE", label: "EU", path: "/api/europe" },
+      { code: "NA", apiKey: "NORTH_AMERICA", label: "NA", path: "/api/north_america" },
+      { code: "US", apiKey: "US", label: "US", path: "/api/us" },
+      { code: "TH", apiKey: "THAILAND", label: "TH", path: "/api/thailand" },
+      { code: "ME", apiKey: "MIDDLE_EAST", label: "ME", path: "/api/middle_east" },
+      { code: "VN", apiKey: "VIETNAM", label: "VN", path: "/api/vietnam" },
+      { code: "ALL", apiKey: "ALL", label: "ALL", path: "/api/all", isAll: true },
+    ];
+
+    const regionsGrid = document.getElementById("regionsGrid");
+    const contentArea = document.getElementById("contentArea");
+    const countBadge = document.getElementById("countBadge");
+    const langBar = document.getElementById("langBar");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const searchInput = document.getElementById("searchInput");
+
+    let clientCache = {};
+    let activeRegion = REGIONS[0];
+    let selectedLang = "all";
+    let selectedStatus = "ALL";
+    let searchQuery = "";
+    let activeController = null;
+
+    function cleanUrl(rawUrl) {
+      if (!rawUrl) return "";
+      let u = String(rawUrl).trim();
+      const imgMatch = u.match(/^(https?:\/\/[^\s"'<>]+?\.(?:png|jpe?g|webp))/i);
+      if (imgMatch) return imgMatch[1];
+      const secondHttp = u.indexOf("http", 8);
+      if (secondHttp !== -1) u = u.slice(0, secondHttp);
+      return u.replace(/[)\]}>,;'\"`]+$/, "");
+    }
+
+    function isImageUrl(url) {
+      return /\.(?:png|jpe?g|webp)$/i.test(url);
+    }
+
+    function detectLangFromUrl(url) {
+      const m = url.match(/[_-](en|hi)\.(?:png|jpe?g|webp)$/i);
+      return m ? m[1].toLowerCase() : null;
+    }
+
+    function formatRemaining(targetSec, prefix) {
+      if (!targetSec) return "";
+      const diff = targetSec - Math.floor(Date.now() / 1000);
+      if (diff <= 0) return "";
+      const days = Math.floor(diff / 86400);
+      const hrs = Math.floor((diff % 86400) / 3600);
+      const mins = Math.floor((diff % 3600) / 60);
+      if (days > 0) return `${prefix} ${days}d ${hrs}h`;
+      if (hrs > 0) return `${prefix} ${hrs}h ${mins}m`;
+      return `${prefix} ${mins}m`;
+    }
+
+    REGIONS.forEach((reg) => {
+      const btn = document.createElement("button");
+      btn.className = "region-btn";
+      btn.textContent = reg.label;
+      btn.dataset.code = reg.code;
+      btn.addEventListener("click", () => loadRegion(reg, false));
+      regionsGrid.appendChild(btn);
+    });
+
+    document.querySelectorAll("#statusFilters .filter-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#statusFilters .filter-chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedStatus = btn.dataset.status;
+        if (clientCache[activeRegion.code]) renderBanners(activeRegion, clientCache[activeRegion.code]);
+      });
+    });
+
+    document.querySelectorAll("#langBar .filter-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#langBar .filter-chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedLang = btn.dataset.lang;
+        if (clientCache[activeRegion.code]) renderBanners(activeRegion, clientCache[activeRegion.code]);
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      if (clientCache[activeRegion.code]) renderBanners(activeRegion, clientCache[activeRegion.code]);
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      delete clientCache[activeRegion.code];
+      loadRegion(activeRegion, true);
+    });
+
+    async function loadRegion(region, forceRefresh = false) {
+      activeRegion = region;
+
+      document.querySelectorAll(".region-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.code === region.code);
+      });
+
+      langBar.classList.toggle("show", region.code === "IND");
+
+      if (!forceRefresh && clientCache[region.code]) {
+        renderBanners(region, clientCache[region.code]);
+        apiStatusText.textContent = "Live API • Running";
+        return;
+      }
+
+      if (activeController) activeController.abort();
+      activeController = new AbortController();
+
+      countBadge.textContent = "Loading...";
+      apiStatusText.textContent = "Live API • Syncing...";
+      contentArea.innerHTML = `<div class="status-box">Fetching ${region.label} schedule & banners...</div>`;
+
+      try {
+        const endpoint = `${API_BASE}${region.path}${forceRefresh ? "?refresh=1" : ""}`;
+        const res = await fetch(endpoint, { signal: activeController.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        clientCache[region.code] = data;
+        apiStatusText.textContent = "Live API • Running";
+
+        if (region.isAll && data.data) {
+          REGIONS.forEach((r) => {
+            if (!r.isAll && data.data[r.apiKey]) {
+              clientCache[r.code] = data.data[r.apiKey];
+            }
+          });
+        }
+
+        renderBanners(region, data);
+      } catch (err) {
+        if (err.name === "AbortError") return;
+        countBadge.textContent = "Error";
+        apiStatusText.textContent = "API • Reconnecting...";
+        contentArea.innerHTML = `
+          <div class="status-box">
+            Failed to load data for <strong>${region.label}</strong>. Click <strong>Sync Live</strong> to retry.
+          </div>`;
+      }
+    }
+
+    async function preloadAllInBackground() {
+      try {
+        const res = await fetch(`${API_BASE}/api/all`);
+        if (!res.ok) return;
+        const allPayload = await res.json();
+        clientCache["ALL"] = allPayload;
+        if (allPayload && allPayload.data) {
+          REGIONS.forEach((r) => {
+            if (!r.isAll && allPayload.data[r.apiKey]) {
+              clientCache[r.code] = allPayload.data[r.apiKey];
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    function extractItems(serverObj, serverTag = "") {
+      const seen = new Set();
+      const items = [];
+      if (!serverObj || serverObj.status !== "success") return items;
+
+      (serverObj.banners || []).forEach((b) => {
+        const url = cleanUrl(b.url);
+        if (!url || !isImageUrl(url) || seen.has(url)) return;
+        seen.add(url);
+
+        const rawTitle = b.title && b.title !== url.split("/").pop()
+          ? b.title
+          : url.split("/").pop().replace(/\.[^.]+$/, "");
+
+        items.push({
+          title: serverTag ? `[${serverTag}] ${rawTitle}` : rawTitle,
+          url,
+          event_status: b.event_status || "Unknown",
+          start_timestamp: b.start_timestamp || null,
+          end_timestamp: b.end_timestamp || null,
+          start_time: (b.start_time || "Not Specified").replace(/^(Live|Upcoming)\s*•\s*/i, ""),
+          end_time: b.end_time || "Not Specified",
+          language: b.language || detectLangFromUrl(url),
+        });
+      });
+
+      (serverObj.cdn_banners || []).forEach((rawU) => {
+        const url = cleanUrl(rawU);
+        if (!url || !isImageUrl(url) || seen.has(url)) return;
+        seen.add(url);
+        items.push({
+          title: serverTag ? `[${serverTag}] ${url.split("/").pop()}` : url.split("/").pop(),
+          url,
+          event_status: "Unknown",
+          start_timestamp: null,
+          end_timestamp: null,
+          start_time: "Not Specified",
+          end_time: "Not Specified",
+          language: detectLangFromUrl(url),
+        });
+      });
+
+      return items;
+    }
+
+    function renderBanners(region, data) {
+      let items = [];
+      let rawOtherLinks = [];
+
+      if (region.isAll && data && data.data) {
+        const seenAll = new Set();
+        Object.entries(data.data).forEach(([srvName, srvObj]) => {
+          extractItems(srvObj, srvName).forEach((item) => {
+            if (!seenAll.has(item.url)) {
+              seenAll.add(item.url);
+              items.push(item);
+            }
+          });
+          (srvObj.other_links || []).forEach((u) => rawOtherLinks.push(u));
+        });
+      } else {
+        items = extractItems(data);
+        rawOtherLinks = (data && data.other_links) || [];
+      }
+
+      if (region.code === "IND" && selectedLang !== "all") {
+        items = items.filter((i) => i.language === selectedLang);
+      }
+      if (selectedStatus !== "ALL") {
+        items = items.filter((i) => i.event_status.toLowerCase() === selectedStatus.toLowerCase());
+      }
+      if (searchQuery) {
+        items = items.filter(
+          (i) => i.title.toLowerCase().includes(searchQuery) || i.url.toLowerCase().includes(searchQuery)
+        );
+      }
+
+      countBadge.textContent = `${region.label} • ${items.length} Banners`;
+
+      const seenOther = new Set();
+      const cleanOther = [];
+      rawOtherLinks.forEach((rawU) => {
+        const u = cleanUrl(rawU);
+        if (u && !isImageUrl(u) && !seenOther.has(u)) {
+          seenOther.add(u);
+          cleanOther.push(u);
+        }
+      });
+
+      if (items.length === 0) {
+        contentArea.innerHTML = `<div class="status-box">No banners matched your filter for ${region.label}.</div>`;
+        return;
+      }
+
+      const cardsHtml = items
+        .map((item) => {
+          const st = item.event_status.toLowerCase();
+          const statusClass =
+            st === "live"
+              ? "status-live"
+              : st === "upcoming"
+              ? "status-upcoming"
+              : st === "ended"
+              ? "status-ended"
+              : "status-unknown";
+
+          let countdownText = "";
+          if (st === "upcoming" && item.start_timestamp) {
+            countdownText = formatRemaining(item.start_timestamp, "Starts in");
+          } else if (st === "live" && item.end_timestamp) {
+            countdownText = formatRemaining(item.end_timestamp, "Ends in");
+          }
+
+          return `
+          <div class="event-card">
+            <div class="media-box" onclick="openPreview('${escapeHtml(item.url)}')">
+              <img
+                src="${escapeHtml(item.url)}"
+                alt="${escapeHtml(item.title)}"
+                loading="lazy"
+                onerror="this.closest('.event-card').style.display='none'"
+              />
+              <div class="watermark-center"><span>${escapeHtml(WATERMARK_TEXT)}</span></div>
+              <div class="watermark-corner">${escapeHtml(WATERMARK_TEXT)}</div>
+              <div class="top-badges">
+                <span class="status-pill ${statusClass}">${escapeHtml(item.event_status)}</span>
+                ${item.language ? `<span class="lang-pill">${escapeHtml(item.language)}</span>` : ""}
+              </div>
+            </div>
+
+            <div class="card-content">
+              <div class="event-name">${escapeHtml(item.title)}</div>
+
+              <div class="schedule-grid">
+                <div class="time-cell">
+                  <span class="time-label">Start Date & Time</span>
+                  <span class="time-value">${escapeHtml(item.start_time)}</span>
+                </div>
+                <div class="time-cell">
+                  <span class="time-label">End Date & Time</span>
+                  <span class="time-value">${escapeHtml(item.end_time)}</span>
+                </div>
+                ${
+                  countdownText
+                    ? `<div class="countdown-strip"><span>⏱ Countdown</span><span>${escapeHtml(countdownText)}</span></div>`
+                    : ""
+                }
+              </div>
+
+              <div class="card-actions">
+                <a class="btn-action" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Open HD</a>
+                <button class="btn-action" onclick="copyUrl(this, '${escapeHtml(item.url)}')">Copy Link</button>
+              </div>
+            </div>
+          </div>`;
+        })
+        .join("");
+
+      const otherHtml = cleanOther.length
+        ? `
+        <div class="links-panel">
+          <h3>Event & Redirect URLs (${cleanOther.length})</h3>
+          <ul class="links-list">
+            ${cleanOther
+              .map((u) => `<li><a href="${escapeHtml(u)}" target="_blank" rel="noopener">${escapeHtml(u)}</a></li>`)
+              .join("")}
+          </ul>
+        </div>`
+        : "";
+
+      contentArea.innerHTML = `<div class="banners-grid">${cardsHtml}</div>${otherHtml}`;
+    }
+
+    function openPreview(url) {
+      document.getElementById("modalImg").src = url;
+      document.getElementById("imgModal").classList.add("open");
+    }
+
+    function copyUrl(btn, url) {
+      navigator.clipboard.writeText(url).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = old), 1200);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    loadRegion(REGIONS[0]);
+    preloadAllInBackground();
+  </script>
+</body>
+</html>
